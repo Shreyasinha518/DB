@@ -205,25 +205,25 @@ def purchase_orders_view() -> rx.Component:
                                     rx.hstack(
                                         rx.cond(
                                             po["status"] == "Pending",
-                                            rx.button("Approve", size="1", style=BTN_PRIMARY_STYLE, on_click=lambda: AppState.update_po_status(po["po_id"], "Approved")),
+                                            rx.button("Approve", style=BTN_PRIMARY_STYLE, on_click=lambda: AppState.update_po_status(po["po_id"], "Approved")),
                                             rx.fragment(),
                                         ),
                                         rx.cond(
                                             po["status"] == "Approved",
-                                            rx.button("Dispatch", size="1", style=BTN_PURPLE_STYLE, on_click=lambda: AppState.update_po_status(po["po_id"], "Ordered")),
+                                            rx.button("Dispatch", style=BTN_PURPLE_STYLE, on_click=lambda: AppState.update_po_status(po["po_id"], "Ordered")),
                                             rx.fragment(),
                                         ),
                                         rx.cond(
                                             po["status"] == "Ordered",
-                                            rx.button("Receive Goods", size="1", style=BTN_GREEN_STYLE, on_click=lambda: AppState.update_po_status(po["po_id"], "Received")),
+                                            rx.button("Receive Goods", style=BTN_GREEN_STYLE, on_click=lambda: AppState.update_po_status(po["po_id"], "Received")),
                                             rx.fragment(),
                                         ),
                                         rx.cond(
                                             (po["status"] != "Received") & (po["status"] != "Cancelled"),
-                                            rx.button("Cancel", size="1", variant="ghost", color=RED, on_click=lambda: AppState.update_po_status(po["po_id"], "Cancelled")),
+                                            rx.button("Cancel", variant="ghost", color=RED, white_space="nowrap", on_click=lambda: AppState.update_po_status(po["po_id"], "Cancelled")),
                                             rx.fragment(),
                                         ),
-                                        spacing="1",
+                                        spacing="2",
                                         justify="center",
                                     ),
                                     justify="center",
@@ -232,6 +232,8 @@ def purchase_orders_view() -> rx.Component:
                         )
                     ),
                     width="100%",
+                    min_width="max-content",
+                    white_space="nowrap",
                     size="2",
                 ),
                 empty_state("shopping-bag", "No matching purchase orders", "Create a new PO or adjust your status filter."),

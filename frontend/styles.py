@@ -1,92 +1,112 @@
 """Clean light-mode design tokens and reusable style definitions for StockCast."""
 import reflex as rx
 
-# Utilitarian Palette (Black + Deep Green + Red)
+# Dark Black + Dark Red + Deep Green Palette
 BG_MAIN = "#F4F4F5"        # Clean neutral light gray canvas
-BG_SIDEBAR = "#0B0D0E"     # Matte black sidebar
+BG_SIDEBAR = "#050506"     # Deep matte black sidebar
 BG_CARD = "#FFFFFF"        # Crisp white card surface
 BG_TABLE = "#F4F4F5"       # Neutral gray tint for table headers / nested panels
 BG_HOVER = "#FAFAFA"       # Row / button hover background
 BORDER = "#D4D4D8"         # Sharp crisp border
 BORDER_STRONG = "#A1A1AA"
 
-SIDEBAR_TEXT = "#D4D4D8"
+SIDEBAR_TEXT = "#E4E4E7"
 SIDEBAR_MUTED = "#71717A"
-SIDEBAR_BORDER = "#27272A"
-SIDEBAR_HOVER = "#18181B"
-SIDEBAR_ACTIVE_BG = "#064E3B"   # Deep green active item
+SIDEBAR_BORDER = "#1F1F23"
+SIDEBAR_HOVER = "#141416"
+SIDEBAR_ACTIVE_BG = "#7F1D1D"   # Dark red active item
 SIDEBAR_ACTIVE_TEXT = "#FFFFFF"
 
-TEXT_PRIMARY = "#09090B"   # True black
-TEXT_SECONDARY = "#27272A"
+TEXT_PRIMARY = "#050506"   # Dark black
+TEXT_SECONDARY = "#18181B"
 TEXT_MUTED = "#52525B"
 
-# Semantic & Accent Colors (Red, Deep Green, Black)
-ACCENT_BLUE = "#064E3B"    # Deep Green primary accent
-ACCENT_BLUE_BG = "#ECFDF5"
-ACCENT_PURPLE = "#18181B"  # Matte Black secondary accent
+# Semantic & Accent Colors (Dark Black, Dark Red, Deep Green)
+ACCENT_BLUE = "#7F1D1D"    # Dark Red primary accent
+ACCENT_BLUE_BG = "#FEF2F2"
+ACCENT_PURPLE = "#09090B"  # Dark Black secondary accent
 ACCENT_PURPLE_BG = "#F4F4F5"
 
-TEAL = "#065F46"           # Deep Forest Green
+TEAL = "#064E3B"           # Deep Forest Green
 TEAL_BG = "#ECFDF5"
 GREEN = "#14532D"          # Deep Green
 GREEN_BG = "#DCFCE7"
-AMBER = "#B91C1C"          # Crimson Red
+AMBER = "#991B1B"          # Dark Red
 AMBER_BG = "#FEF2F2"
-ORANGE = "#B91C1C"         # Crimson Red
+ORANGE = "#991B1B"         # Dark Red
 ORANGE_BG = "#FEF2F2"
-RED = "#B91C1C"            # Deep Crimson Red
+RED = "#7F1D1D"            # Dark Red
 RED_BG = "#FEF2F2"
-BLUE = "#064E3B"           # Deep Green
+BLUE = "#7F1D1D"           # Dark Red
 
 SHADOW_SM = "none"
-SHADOW_MD = "0 4px 12px rgba(0, 0, 0, 0.12)"
+SHADOW_MD = "0 4px 12px rgba(0, 0, 0, 0.16)"
 
-# Flat Solid Button Styles (no gradients, crisp corners)
+# Flat Solid Button Styles (single-line, never clipped)
 BTN_PRIMARY_STYLE = {
-    "background_color": "#064E3B",
+    "background_color": "#7F1D1D",
     "color": "#FFFFFF",
     "font_weight": "600",
-    "padding": "0.5rem 1rem",
+    "padding": "0.4rem 0.85rem",
     "border_radius": "0.375rem",
     "font_size": "0.8125rem",
+    "line_height": "1.2",
+    "height": "auto",
+    "min_height": "2rem",
+    "white_space": "nowrap",
+    "flex_shrink": "0",
     "cursor": "pointer",
-    "_hover": {"background_color": "#047857"},
+    "_hover": {"background_color": "#991B1B"},
 }
 
 BTN_WHITE_STYLE = BTN_PRIMARY_STYLE
 
 BTN_PURPLE_STYLE = {
-    "background_color": "#18181B",
+    "background_color": "#09090B",
     "color": "#FFFFFF",
     "font_weight": "600",
-    "padding": "0.5rem 1rem",
+    "padding": "0.4rem 0.85rem",
     "border_radius": "0.375rem",
     "font_size": "0.8125rem",
+    "line_height": "1.2",
+    "height": "auto",
+    "min_height": "2rem",
+    "white_space": "nowrap",
+    "flex_shrink": "0",
     "cursor": "pointer",
     "_hover": {"background_color": "#27272A"},
 }
 
 BTN_GREEN_STYLE = {
-    "background_color": "#065F46",
+    "background_color": "#064E3B",
     "color": "#FFFFFF",
     "font_weight": "600",
-    "padding": "0.5rem 1rem",
+    "padding": "0.4rem 0.85rem",
     "border_radius": "0.375rem",
     "font_size": "0.8125rem",
+    "line_height": "1.2",
+    "height": "auto",
+    "min_height": "2rem",
+    "white_space": "nowrap",
+    "flex_shrink": "0",
     "cursor": "pointer",
-    "_hover": {"background_color": "#047857"},
+    "_hover": {"background_color": "#065F46"},
 }
 
 BTN_RED_STYLE = {
-    "background_color": RED,
+    "background_color": "#991B1B",
     "color": "#FFFFFF",
     "font_weight": "600",
-    "padding": "0.5rem 1rem",
+    "padding": "0.4rem 0.85rem",
     "border_radius": "0.375rem",
     "font_size": "0.8125rem",
+    "line_height": "1.2",
+    "height": "auto",
+    "min_height": "2rem",
+    "white_space": "nowrap",
+    "flex_shrink": "0",
     "cursor": "pointer",
-    "_hover": {"background_color": "#991B1B"},
+    "_hover": {"background_color": "#7F1D1D"},
 }
 
 BTN_SECONDARY_STYLE = {
@@ -94,9 +114,14 @@ BTN_SECONDARY_STYLE = {
     "border": f"1px solid {BORDER_STRONG}",
     "color": TEXT_PRIMARY,
     "font_weight": "500",
-    "padding": "0.5rem 1rem",
+    "padding": "0.4rem 0.85rem",
     "border_radius": "0.375rem",
     "font_size": "0.8125rem",
+    "line_height": "1.2",
+    "height": "auto",
+    "min_height": "2rem",
+    "white_space": "nowrap",
+    "flex_shrink": "0",
     "cursor": "pointer",
     "_hover": {"background_color": BG_TABLE},
 }

@@ -151,6 +151,7 @@ def dashboard_view() -> rx.Component:
                     width="100%",
                 ),
                 style=CARD_STYLE,
+                min_width="0",
                 grid_column=rx.breakpoints(initial="span 1", lg="span 2"),
             ),
             rx.box(
@@ -180,6 +181,7 @@ def dashboard_view() -> rx.Component:
                     width="100%",
                 ),
                 style=CARD_STYLE,
+                min_width="0",
             ),
             columns=rx.breakpoints(initial="1", lg="3"),
             spacing="4",
@@ -225,6 +227,7 @@ def dashboard_view() -> rx.Component:
                     width="100%",
                 ),
                 style=CARD_STYLE,
+                min_width="0",
             ),
             rx.box(
                 rx.vstack(
@@ -304,6 +307,7 @@ def dashboard_view() -> rx.Component:
                     width="100%",
                 ),
                 style=CARD_STYLE,
+                min_width="0",
             ),
             columns=rx.breakpoints(initial="1", lg="2"),
             spacing="4",

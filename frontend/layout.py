@@ -67,7 +67,7 @@ def sidebar_item(label: str, view_id: str, icon_tag: str, badge: rx.Var = None) 
         padding="0.55rem 0.75rem",
         border_radius="0.375rem",
         background_color=rx.cond(is_active, SIDEBAR_ACTIVE_BG, "transparent"),
-        border_left=rx.cond(is_active, f"3px solid {RED}", "3px solid transparent"),
+        border_left=rx.cond(is_active, "3px solid #DC2626", "3px solid transparent"),
         color=rx.cond(is_active, "#FFFFFF", SIDEBAR_TEXT),
         cursor="pointer",
         _hover={"background_color": SIDEBAR_HOVER, "color": "#FFFFFF"},
@@ -127,8 +127,8 @@ def _brand_header() -> rx.Component:
     return rx.hstack(
         rx.box(
             rx.icon(tag="database", size=19, color="#FFFFFF"),
-            background_color="#064E3B",
-            border="1px solid #047857",
+            background_color="#7F1D1D",
+            border="1px solid #991B1B",
             padding="0.5rem",
             border_radius="0.375rem",
         ),

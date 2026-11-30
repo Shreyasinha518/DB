@@ -88,7 +88,6 @@ def reorder_view() -> rx.Component:
                                     rx.button(
                                         "Create PO",
                                         style=BTN_PRIMARY_STYLE,
-                                        size="1",
                                         on_click=lambda: AppState.prepare_po_from_recommendation(
                                             r["product_id"],
                                             r["supplier_id"],
@@ -101,6 +100,8 @@ def reorder_view() -> rx.Component:
                         )
                     ),
                     width="100%",
+                    min_width="max-content",
+                    white_space="nowrap",
                     size="2",
                 ),
                 empty_state("circle-check", "No reorder alerts match filter", "All filtered items are adequately stocked."),
