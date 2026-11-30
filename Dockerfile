@@ -27,7 +27,6 @@ COPY Caddyfile /app/Caddyfile
 COPY start.sh /app/start.sh
 RUN sed -i 's/\r$//' /app/start.sh /app/Caddyfile && chmod +x /app/start.sh && \
     caddy validate --config /app/Caddyfile --adapter caddyfile
-$//' /app/start.sh /app/Caddyfile && chmod +x /app/start.sh &&     caddy validate --config /app/Caddyfile --adapter caddyfile
 
 EXPOSE $PORT
 
