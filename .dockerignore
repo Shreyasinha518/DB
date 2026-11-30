@@ -1,0 +1,10 @@
+venv/
+.venv/
+.web/
+__pycache__/
+*.pyc
+*.db
+.git/
+.env
+backups/
+data/m5/*.csv
