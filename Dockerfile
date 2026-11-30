@@ -22,30 +22,14 @@ RUN reflex export --frontend-only --no-zip && \
     mkdir -p /srv && \
     (mv .web/_static/* /srv/ 2>/dev/null || mv .web/build/client/* /srv/ 2>/dev/null || true)
 
-# Configure Caddy to route single Render PORT to frontend files and backend API
-RUN cat > Caddyfile <<EOF
-:{$PORT} {
-    encode gzip
-
-    handle /_event/* {
-        reverse_proxy localhost:8000
-    }
-    handle /ping {
-        reverse_proxy localhost:8000
-    }
-    handle /_upload* {
-        reverse_proxy localhost:8000
-    }
-
-    root * /srv
-    route {
-        try_files {path} {path}/ /index.html
-        file_server
-    }
-}
-EOF
+# Caddy config + startup script live in the repo (no build-time variable expansion)
+COPY Caddyfile /app/Caddyfile
+COPY start.sh /app/start.sh
+RUN sed -i 's/\r$//' /app/start.sh /app/Caddyfile && chmod +x /app/start.sh && \
+    caddy validate --config /app/Caddyfile --adapter caddyfile
+$//' /app/start.sh /app/Caddyfile && chmod +x /app/start.sh &&     caddy validate --config /app/Caddyfile --adapter caddyfile
 
 EXPOSE $PORT
 
 # Launch Caddy reverse-proxy and Reflex backend on port 8000
-CMD caddy start --config Caddyfile && reflex run --env prod --backend-only
+CMD ["/app/start.sh"]

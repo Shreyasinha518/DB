@@ -13,9 +13,18 @@ db_url = os.getenv("DATABASE_URL", "sqlite:///inventory.db")
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
 
+# Public URL the browser uses to reach the backend. On Render, Caddy serves
+# frontend + backend on the same origin, so this is the service's external URL.
+api_url = (
+    os.getenv("API_URL")
+    or os.getenv("RENDER_EXTERNAL_URL")
+    or "http://localhost:8000"
+)
+
 config = rx.Config(
     app_name="frontend",
     db_url=db_url,
+    api_url=api_url,
 )
 
 
