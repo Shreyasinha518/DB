@@ -74,6 +74,9 @@ def kpi_card(
             width="100%",
         ),
         style=CARD_STYLE,
+        border_top=f"3px solid {icon_color}",
+        transition="transform 0.15s ease, box-shadow 0.15s ease",
+        _hover={"transform": "translateY(-2px)", "box_shadow": "0 8px 20px rgba(15, 23, 42, 0.08)"},
     )
 
 
@@ -81,7 +84,7 @@ def dashboard_view() -> rx.Component:
     return rx.vstack(
         page_banner(
             "Inventory & Demand Overview",
-            "Live SQLite stock balances, sales analytics, demand forecasts, and replenishment alerts.",
+            "Live stock balances, sales analytics, demand forecasts, and replenishment alerts.",
             action=rx.hstack(
                 rx.button(
                     rx.hstack(rx.icon(tag="boxes", size=14), rx.text("Stock Operations"), spacing="2", align="center"),
@@ -192,7 +195,7 @@ def dashboard_view() -> rx.Component:
                     rx.hstack(
                         rx.vstack(
                             rx.text("Top Selling Products", font_size="0.9375rem", font_weight="700", color=TEXT_PRIMARY),
-                            rx.text("Highest cumulative unit volume in SQLite sales ledger", font_size="0.75rem", color=TEXT_MUTED),
+                            rx.text("Highest cumulative unit volume in sales ledger", font_size="0.75rem", color=TEXT_MUTED),
                             spacing="0",
                             align="start",
                         ),
@@ -315,7 +318,7 @@ def dashboard_view() -> rx.Component:
                 rx.hstack(
                     rx.vstack(
                         rx.text("Recent Inventory Transactions", font_size="0.9375rem", font_weight="700", color=TEXT_PRIMARY),
-                        rx.text("Latest audited stock movements in SQLite", font_size="0.75rem", color=TEXT_MUTED),
+                        rx.text("Latest audited stock movements", font_size="0.75rem", color=TEXT_MUTED),
                         spacing="0",
                         align="start",
                     ),

@@ -25,6 +25,7 @@ config = rx.Config(
     app_name="frontend",
     db_url=db_url,
     api_url=api_url,
+    show_built_with_reflex=False,
 )
 
 

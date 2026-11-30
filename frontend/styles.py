@@ -1,75 +1,85 @@
 """Clean light-mode design tokens and reusable style definitions for StockCast."""
 import reflex as rx
 
-# Light Palette (White / Off-white + Light Blue & Soft Purple Accents)
-BG_MAIN = "#F8FAFC"        # Soft off-white canvas
-BG_SIDEBAR = "#FFFFFF"     # Crisp white sidebar & header
-BG_CARD = "#FFFFFF"        # Card surface
+# Executive Palette (Cool Ice-Slate Canvas + Midnight Navy Sidebar + Indigo/Emerald Accents)
+BG_MAIN = "#F4F7FB"        # Crisp cool ice-slate canvas
+BG_SIDEBAR = "#0F172A"     # Deep midnight slate sidebar
+BG_CARD = "#FFFFFF"        # Crisp white card surface
 BG_TABLE = "#F1F5F9"       # Subtle slate tint for table headers / nested panels
 BG_HOVER = "#F8FAFC"       # Row / button hover background
 BORDER = "#E2E8F0"         # Clean subtle border
 BORDER_STRONG = "#CBD5E1"
+
+SIDEBAR_TEXT = "#CBD5E1"
+SIDEBAR_MUTED = "#64748B"
+SIDEBAR_BORDER = "#1E293B"
+SIDEBAR_HOVER = "#1E293B"
+SIDEBAR_ACTIVE_BG = "rgba(99, 102, 241, 0.16)"
+SIDEBAR_ACTIVE_TEXT = "#818CF8"
 
 TEXT_PRIMARY = "#0F172A"   # Deep slate (readable, not pure black)
 TEXT_SECONDARY = "#334155"
 TEXT_MUTED = "#64748B"
 
 # Semantic & Accent Colors
-ACCENT_BLUE = "#3B82F6"
-ACCENT_BLUE_BG = "#EFF6FF"
-ACCENT_PURPLE = "#7C3AED"
+ACCENT_BLUE = "#4F46E5"    # Vibrant Indigo primary brand
+ACCENT_BLUE_BG = "#EEF2FF"
+ACCENT_PURPLE = "#7C3AED"  # Royal Violet for AI/Forecasting
 ACCENT_PURPLE_BG = "#F5F3FF"
 
-TEAL = "#0D9488"
-TEAL_BG = "#F0FDFA"
-GREEN = "#16A34A"
+TEAL = "#0891B2"           # Crisp Cyan-Teal for Stock Ops
+TEAL_BG = "#ECFEFF"
+GREEN = "#059669"          # Emerald for Revenue & Healthy Status
 GREEN_BG = "#ECFDF5"
 AMBER = "#D97706"
 AMBER_BG = "#FFFBEB"
 ORANGE = "#EA580C"
 ORANGE_BG = "#FFF7ED"
-RED = "#DC2626"
-RED_BG = "#FEF2F2"
-BLUE = "#2563EB"
+RED = "#E11D48"            # Vivid Rose-Red for Critical Alerts
+RED_BG = "#FFF1F2"
+BLUE = "#4F46E5"
 
-SHADOW_SM = "0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04)"
-SHADOW_MD = "0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04)"
+SHADOW_SM = "0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03)"
+SHADOW_MD = "0 6px 18px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04)"
 
 # Button Styles
 BTN_PRIMARY_STYLE = {
-    "background_color": BLUE,
+    "background": "linear-gradient(135deg, #4F46E5 0%, #6366F1 100%)",
     "color": "#FFFFFF",
     "font_weight": "600",
     "padding": "0.5rem 1rem",
     "border_radius": "0.5rem",
     "font_size": "0.8125rem",
     "cursor": "pointer",
-    "box_shadow": "0 1px 2px rgba(37, 99, 235, 0.18)",
-    "_hover": {"background_color": "#1D4ED8"},
+    "box_shadow": "0 2px 6px rgba(79, 70, 229, 0.28)",
+    "transition": "all 0.15s ease",
+    "_hover": {"background": "linear-gradient(135deg, #4338CA 0%, #4F46E5 100%)", "transform": "translateY(-1px)"},
 }
 
 BTN_WHITE_STYLE = BTN_PRIMARY_STYLE
 
 BTN_PURPLE_STYLE = {
-    "background_color": ACCENT_PURPLE,
+    "background": "linear-gradient(135deg, #7C3AED 0%, #8B5CF6 100%)",
     "color": "#FFFFFF",
     "font_weight": "600",
     "padding": "0.5rem 1rem",
     "border_radius": "0.5rem",
     "font_size": "0.8125rem",
     "cursor": "pointer",
-    "_hover": {"background_color": "#6D28D9"},
+    "box_shadow": "0 2px 6px rgba(124, 58, 237, 0.25)",
+    "_hover": {"background": "linear-gradient(135deg, #6D28D9 0%, #7C3AED 100%)"},
 }
 
 BTN_GREEN_STYLE = {
-    "background_color": TEAL,
+    "background": "linear-gradient(135deg, #0891B2 0%, #0D9488 100%)",
     "color": "#FFFFFF",
     "font_weight": "600",
     "padding": "0.5rem 1rem",
     "border_radius": "0.5rem",
     "font_size": "0.8125rem",
     "cursor": "pointer",
-    "_hover": {"background_color": "#0F766E"},
+    "box_shadow": "0 2px 6px rgba(8, 145, 178, 0.25)",
+    "_hover": {"background": "linear-gradient(135deg, #0E7490 0%, #0F766E 100%)"},
 }
 
 BTN_RED_STYLE = {
@@ -80,7 +90,7 @@ BTN_RED_STYLE = {
     "border_radius": "0.5rem",
     "font_size": "0.8125rem",
     "cursor": "pointer",
-    "_hover": {"background_color": "#B91C1C"},
+    "_hover": {"background_color": "#BE123C"},
 }
 
 BTN_SECONDARY_STYLE = {
@@ -140,6 +150,7 @@ def page_banner(title: str, subtitle: str, action: rx.Component = None) -> rx.Co
         align=rx.breakpoints(initial="start", md="center"),
         gap="3",
         style=CARD_STYLE,
+        border_left=f"4px solid {ACCENT_BLUE}",
         width="100%",
     )
 
