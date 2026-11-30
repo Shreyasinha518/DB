@@ -3,6 +3,10 @@
 Validates all functional and non-functional requirements from the SRS
 (Prepared by Shreya Sinha, Techno Main Salt Lake, Version 1.1 approved).
 """
+import os
+# Isolate unit tests to local test database so test resets do not drop remote cloud databases
+os.environ["DATABASE_URL"] = "sqlite:///test_inventory.db"
+
 import unittest
 from datetime import datetime, timedelta
 from sqlmodel import Session, select

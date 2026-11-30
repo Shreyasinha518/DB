@@ -14,7 +14,7 @@ from .models import (
     PurchaseOrder,
     PurchaseOrderItem,
 )
-from .database import engine, init_db, reset_database, get_database_stats, get_table_schemas
+from .database import engine, init_db, reset_database, get_database_stats, get_table_schemas, is_sqlite
 from .forecasting import compute_forecast
 from .reorder import compute_reorder_recommendations
 
@@ -86,7 +86,10 @@ class InventoryBackendService:
             return {"success": False, "error": "Adjustment delta cannot be zero."}
 
         with Session(engine) as session:
-            inv = session.exec(select(Inventory).where(Inventory.product_id == product_id)).first()
+            inv_query = select(Inventory).where(Inventory.product_id == product_id)
+            if not is_sqlite:
+                inv_query = inv_query.with_for_update()
+            inv = session.exec(inv_query).first()
             prod = session.exec(select(Product).where(Product.product_id == product_id)).first()
             if not inv or not prod:
                 return {"success": False, "error": f"Product {product_id} not found."}
@@ -143,8 +146,11 @@ class InventoryBackendService:
             return {"success": False, "error": "Sale quantity must be at least 1."}
 
         with Session(engine) as session:
+            inv_query = select(Inventory).where(Inventory.product_id == product_id)
+            if not is_sqlite:
+                inv_query = inv_query.with_for_update()
+            inv = session.exec(inv_query).first()
             prod = session.exec(select(Product).where(Product.product_id == product_id)).first()
-            inv = session.exec(select(Inventory).where(Inventory.product_id == product_id)).first()
             if not prod or not inv:
                 return {"success": False, "error": "Product not found."}
 

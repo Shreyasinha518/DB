@@ -5,13 +5,16 @@
 - Anchored reorder recommendations, negative-stock guard, PO receipt, and edits
 """
 import os
+# Isolate unit tests to local test database so test resets do not drop remote cloud databases
+os.environ["DATABASE_URL"] = "sqlite:///test_inventory.db"
+
 import tempfile
 import unittest
 from pathlib import Path
 
 from sqlmodel import Session, select
 
-from backend.database import create_database_backup, engine, init_db, reset_database
+from backend.database import create_database_backup, engine, init_db, reset_database, is_sqlite
 from backend.forecasting import compute_forecast
 from backend.m5_importer import import_m5_subset, inspect_m5_files
 from backend.models import Inventory, InventoryTransaction, Product, PurchaseOrder, PurchaseOrderItem, Sale, Supplier
@@ -115,6 +118,9 @@ class TestEnhancedFeatures(unittest.TestCase):
     def test_backup_creation(self):
         init_db()
         bpath = create_database_backup("unit_test")
+        if not is_sqlite:
+            self.assertEqual(bpath, "")
+            return
         self.assertTrue(bpath != "")
         self.assertTrue(Path(bpath).exists())
         os.remove(bpath)

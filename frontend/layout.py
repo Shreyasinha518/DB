@@ -299,22 +299,43 @@ def header() -> rx.Component:
                 _hover={"background_color": BG_TABLE},
                 on_click=lambda: AppState.set_view("reorder"),
             ),
-            rx.hstack(
-                rx.avatar(fallback="SS", size="1", color_scheme="purple", variant="soft"),
-                rx.vstack(
-                    rx.text("Shreya Sinha", font_size="0.75rem", font_weight="600", color=TEXT_PRIMARY),
-                    rx.hstack(
-                        rx.icon(tag="shield-check", size=11, color=TEAL),
-                        rx.text("ADMINISTRATOR", font_size="0.5625rem", font_weight="700", color=TEXT_MUTED),
-                        spacing="1",
-                        align="center",
+            rx.button(
+                rx.hstack(
+                    rx.avatar(
+                        fallback=rx.cond(AppState.is_admin, "SS", "GU"),
+                        size="1",
+                        color_scheme=rx.cond(AppState.is_admin, "purple", "blue"),
+                        variant="soft",
                     ),
-                    spacing="0",
-                    align="start",
+                    rx.vstack(
+                        rx.text(AppState.current_user_name, font_size="0.75rem", font_weight="600", color=TEXT_PRIMARY),
+                        rx.hstack(
+                            rx.icon(
+                                tag=rx.cond(AppState.is_admin, "shield-check", "user"),
+                                size=11,
+                                color=rx.cond(AppState.is_admin, TEAL, ACCENT_BLUE),
+                            ),
+                            rx.text(
+                                AppState.current_user_role,
+                                font_size="0.5625rem",
+                                font_weight="700",
+                                color=TEXT_MUTED,
+                            ),
+                            spacing="1",
+                            align="center",
+                        ),
+                        spacing="0",
+                        align="start",
+                    ),
+                    spacing="2",
+                    align="center",
                 ),
-                padding_left="0.65rem",
+                variant="ghost",
+                padding="0.25rem 0.5rem",
+                border_radius="0.5rem",
                 border_left=f"1px solid {BORDER}",
-                align="center",
+                on_click=AppState.toggle_role,
+                title="Click to toggle between Administrator and General User roles",
                 display=rx.breakpoints(initial="none", sm="flex"),
             ),
             spacing="3",

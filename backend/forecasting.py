@@ -241,7 +241,7 @@ def compute_forecast(
                     "date": f_dt.strftime("%Y-%m-%d"),
                     "Actual": None,
                     "Predicted": None,
-                    "Forecast": round(daily_rate * step_days, 2) if step_days == 1 else daily_average,
+                    "Forecast": round(daily_rate * step_days, 2),
                 }
             )
 

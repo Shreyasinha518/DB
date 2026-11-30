@@ -22,7 +22,10 @@ def compute_reorder_recommendations(lead_time_days: int = 7) -> List[Dict[str, A
         inventory_map = {
             i.product_id: i.current_stock for i in session.exec(select(Inventory)).all()
         }
-        all_sales = session.exec(select(Sale)).all()
+        # Query lightweight column tuples rather than hydrating full ORM entity objects across the network
+        sales_records = session.exec(
+            select(Sale.product_id, Sale.sale_date, Sale.quantity_sold)
+        ).all()
 
         # Open POs check
         open_pos = session.exec(
@@ -45,9 +48,9 @@ def compute_reorder_recommendations(lead_time_days: int = 7) -> List[Dict[str, A
         )
 
         # Group sales by product so each product anchors to its latest sale date
-        sales_by_product: Dict[str, List[Sale]] = {}
-        for s in all_sales:
-            sales_by_product.setdefault(s.product_id, []).append(s)
+        sales_by_product: Dict[str, List[tuple]] = {}
+        for pid, s_date, qty in sales_records:
+            sales_by_product.setdefault(pid, []).append((s_date, qty))
 
         for p in products:
             current_stock = inventory_map.get(p.product_id, 0)
@@ -55,14 +58,14 @@ def compute_reorder_recommendations(lead_time_days: int = 7) -> List[Dict[str, A
 
             prod_sales = sales_by_product.get(p.product_id, [])
             if prod_sales:
-                latest_str = max(s.sale_date[:10] for s in prod_sales)
+                latest_str = max(s[0][:10] for s in prod_sales)
                 try:
                     anchor_dt = datetime.strptime(latest_str, "%Y-%m-%d")
                 except ValueError:
                     anchor_dt = datetime.utcnow()
                 cutoff_str = (anchor_dt - timedelta(days=30)).strftime("%Y-%m-%d")
                 total_sold = sum(
-                    s.quantity_sold for s in prod_sales if s.sale_date[:10] >= cutoff_str
+                    s[1] for s in prod_sales if s[0][:10] >= cutoff_str
                 )
             else:
                 total_sold = 0

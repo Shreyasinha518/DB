@@ -55,6 +55,29 @@ class AppState(rx.State):
     is_importing_m5: bool = False
     mobile_nav_open: bool = False
 
+    # Role-Based User Access (SRS Section 3.4)
+    current_user_name: str = "Shreya Sinha"
+    current_user_role: str = "Administrator"  # "Administrator" or "General User"
+
+    @rx.var
+    def is_admin(self) -> bool:
+        return self.current_user_role == "Administrator"
+
+    def switch_user_role(self, role: str):
+        self.current_user_role = role
+        if role == "Administrator":
+            self.current_user_name = "Shreya Sinha"
+            self.notify("Role Switched", "Switched to Administrator mode (Full Catalog & Supplier permissions).", "success")
+        else:
+            self.current_user_name = "Operational Staff"
+            self.notify("Role Switched", "Switched to General User mode (Sales, Inquiries & Reports only).", "info")
+
+    def toggle_role(self):
+        if self.current_user_role == "Administrator":
+            self.switch_user_role("General User")
+        else:
+            self.switch_user_role("Administrator")
+
     # Toast Notifications
     toast_title: str = ""
     toast_message: str = ""
@@ -1261,6 +1284,9 @@ class AppState(rx.State):
         self.notify("Product Updated", f"Saved changes to {name}.", "success")
 
     def delete_product(self, product_id: str):
+        if not self.is_admin:
+            self.notify("Permission Denied", "Only Administrators can delete catalog products.", "error")
+            return
         with Session(engine) as session:
             if session.exec(select(Sale).where(Sale.product_id == product_id)).first():
                 self.notify(
@@ -1633,6 +1659,9 @@ class AppState(rx.State):
         self.notify("Supplier Updated", f"Saved details for {name}.", "success")
 
     def delete_supplier(self, supplier_id: str):
+        if not self.is_admin:
+            self.notify("Permission Denied", "Only Administrators can delete supplier records.", "error")
+            return
         with Session(engine) as session:
             if session.exec(select(Product).where(Product.supplier_id == supplier_id)).first():
                 self.notify(
@@ -1773,6 +1802,10 @@ class AppState(rx.State):
             self.notify("Backup Notice", "Database file not found yet.", "warning")
 
     def reset_to_seed(self):
+        if not self.is_admin:
+            self.notify("Permission Denied", "Only Administrators can reset the database.", "error")
+            self.is_reset_confirm_open = False
+            return
         backup_path = create_database_backup("pre_reset")
         if backup_path:
             self.last_backup_path = backup_path

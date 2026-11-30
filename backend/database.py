@@ -4,6 +4,14 @@ from pathlib import Path
 from typing import List, Dict, Any
 from sqlmodel import SQLModel, create_engine, Session, select
 from datetime import datetime
+from dotenv import load_dotenv
+
+# Load .env from backend/.env or root
+_env_path = Path(__file__).resolve().parent / ".env"
+if _env_path.exists():
+    load_dotenv(dotenv_path=_env_path)
+else:
+    load_dotenv()
 
 from .models import (
     Supplier,
@@ -25,10 +33,19 @@ from .seed_data import (
 
 DB_PATH = os.getenv("DB_PATH", "inventory.db")
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DB_PATH}")
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
 BACKUP_DIR = Path(os.getenv("BACKUP_DIR", "backups"))
 
 # shortcut: SQLite with check_same_thread=False is ideal for prototype and desktop load; upgrade to PostgreSQL with connection pooling when multi-user concurrent write throughput exceeds 50 req/s.
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+is_sqlite = DATABASE_URL.startswith("sqlite")
+connect_args = {"check_same_thread": False} if is_sqlite else {}
+engine = create_engine(
+    DATABASE_URL,
+    connect_args=connect_args,
+    pool_pre_ping=not is_sqlite,
+)
 
 
 def get_session() -> Session:
@@ -44,6 +61,8 @@ def _resolve_sqlite_file() -> Path:
 
 def create_database_backup(reason: str = "manual") -> str:
     """Create a consistent SQLite backup copy before migrations or bulk imports."""
+    if not DATABASE_URL.startswith("sqlite"):
+        return ""
     src_path = _resolve_sqlite_file()
     if not src_path.exists():
         return ""
@@ -61,6 +80,8 @@ def create_database_backup(reason: str = "manual") -> str:
 
 def ensure_schema_migrations():
     """Safely add newly introduced columns to an existing SQLite database without losing rows."""
+    if not DATABASE_URL.startswith("sqlite"):
+        return
     expected_columns: Dict[str, List[tuple]] = {
         "suppliers": [
             ("data_source", "VARCHAR NOT NULL DEFAULT 'SAMPLE'"),
@@ -130,17 +151,22 @@ def seed_database(session: Session):
         session.add(Supplier(**s_data))
     session.commit()
 
-    # 2. Products and Inventory
+    # 2. Products
     now_iso = datetime.utcnow().isoformat()
+    stock_map = {}
     for p_data in SEED_PRODUCTS:
         p_copy = dict(p_data)
         stock = p_copy.pop("stock", 0)
         prod = Product(**p_copy, created_at=now_iso, updated_at=now_iso)
         session.add(prod)
+        stock_map[prod.product_id] = stock
+    session.commit()
 
+    # 3. Inventory and Initial Transactions
+    for prod_id, stock in stock_map.items():
         inv = Inventory(
-            inventory_id=f"INV-{prod.product_id[-5:]}",
-            product_id=prod.product_id,
+            inventory_id=f"INV-{prod_id[-5:]}",
+            product_id=prod_id,
             current_stock=stock,
             last_updated=now_iso,
         )
@@ -148,8 +174,8 @@ def seed_database(session: Session):
 
         if stock > 0:
             txn = InventoryTransaction(
-                transaction_id=f"TXN-INIT-{prod.product_id[-5:]}",
-                product_id=prod.product_id,
+                transaction_id=f"TXN-INIT-{prod_id[-5:]}",
+                product_id=prod_id,
                 transaction_type="STOCK_IN",
                 quantity=stock,
                 transaction_date=now_iso,
@@ -160,7 +186,7 @@ def seed_database(session: Session):
             session.add(txn)
     session.commit()
 
-    # 3. Sales
+    # 4. Sales
     for s_data in SEED_SALES:
         session.add(Sale(**s_data))
         # Log corresponding transaction
@@ -178,13 +204,13 @@ def seed_database(session: Session):
         )
     session.commit()
 
-    # 4. Purchase Orders & Items
+    # 5. Purchase Orders & Items
+    po_items_to_add = []
     for po_data in SEED_PURCHASE_ORDERS:
         po_copy = dict(po_data)
         items = po_copy.pop("items", [])
         po = PurchaseOrder(**po_copy)
         session.add(po)
-        session.commit()
 
         for idx, item in enumerate(items):
             poi = PurchaseOrderItem(
@@ -195,7 +221,10 @@ def seed_database(session: Session):
                 unit_price=item["unit_price"],
                 subtotal=item["subtotal"],
             )
-            session.add(poi)
+            po_items_to_add.append(poi)
+    session.flush()
+    for poi in po_items_to_add:
+        session.add(poi)
     session.commit()
 
     # 5. Forecasts
