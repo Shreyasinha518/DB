@@ -74,9 +74,6 @@ def kpi_card(
             width="100%",
         ),
         style=CARD_STYLE,
-        border_top=f"3px solid {icon_color}",
-        transition="transform 0.15s ease, box-shadow 0.15s ease",
-        _hover={"transform": "translateY(-2px)", "box_shadow": "0 8px 20px rgba(15, 23, 42, 0.08)"},
     )
 
 
@@ -142,8 +139,8 @@ def dashboard_view() -> rx.Component:
                             rx.recharts.y_axis(stroke=TEXT_MUTED, font_size=11),
                             rx.recharts.tooltip(),
                             rx.recharts.legend(),
-                            rx.recharts.bar(data_key="Historical Sales", fill=ACCENT_BLUE, radius=[4, 4, 0, 0]),
-                            rx.recharts.bar(data_key="Predicted Demand", fill=ACCENT_PURPLE, radius=[4, 4, 0, 0]),
+                            rx.recharts.bar(data_key="Historical Sales", fill="#18181B", radius=[3, 3, 0, 0]),
+                            rx.recharts.bar(data_key="Predicted Demand", fill="#065F46", radius=[3, 3, 0, 0]),
                             data=AppState.forecast_chart_data,
                             width="100%",
                             height=250,
@@ -217,7 +214,7 @@ def dashboard_view() -> rx.Component:
                             rx.recharts.y_axis(stroke=TEXT_MUTED, font_size=11),
                             rx.recharts.tooltip(),
                             rx.recharts.legend(),
-                            rx.recharts.bar(data_key="units", name="Units Sold", fill=ACCENT_BLUE, radius=[4, 4, 0, 0]),
+                            rx.recharts.bar(data_key="units", name="Units Sold", fill=RED, radius=[3, 3, 0, 0]),
                             data=AppState.top_selling_products,
                             width="100%",
                             height=240,

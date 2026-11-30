@@ -65,9 +65,9 @@ def sidebar_item(label: str, view_id: str, icon_tag: str, badge: rx.Var = None) 
         ),
         width="100%",
         padding="0.55rem 0.75rem",
-        border_radius="0.5rem",
+        border_radius="0.375rem",
         background_color=rx.cond(is_active, SIDEBAR_ACTIVE_BG, "transparent"),
-        border_left=rx.cond(is_active, f"3px solid {SIDEBAR_ACTIVE_TEXT}", "3px solid transparent"),
+        border_left=rx.cond(is_active, f"3px solid {RED}", "3px solid transparent"),
         color=rx.cond(is_active, "#FFFFFF", SIDEBAR_TEXT),
         cursor="pointer",
         _hover={"background_color": SIDEBAR_HOVER, "color": "#FFFFFF"},
@@ -127,10 +127,10 @@ def _brand_header() -> rx.Component:
     return rx.hstack(
         rx.box(
             rx.icon(tag="database", size=19, color="#FFFFFF"),
-            background="linear-gradient(135deg, #4F46E5 0%, #0891B2 100%)",
+            background_color="#064E3B",
+            border="1px solid #047857",
             padding="0.5rem",
-            border_radius="0.625rem",
-            box_shadow="0 2px 8px rgba(79, 70, 229, 0.35)",
+            border_radius="0.375rem",
         ),
         rx.vstack(
             rx.hstack(
@@ -141,7 +141,7 @@ def _brand_header() -> rx.Component:
                     color="#FFFFFF",
                     letter_spacing="-0.01em",
                 ),
-                rx.badge("DBMS", color_scheme="indigo", variant="solid", size="1"),
+                rx.badge("DBMS", color_scheme="red", variant="solid", size="1"),
                 spacing="2",
                 align="center",
             ),

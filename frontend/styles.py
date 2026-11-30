@@ -1,85 +1,81 @@
 """Clean light-mode design tokens and reusable style definitions for StockCast."""
 import reflex as rx
 
-# Executive Palette (Cool Ice-Slate Canvas + Midnight Navy Sidebar + Indigo/Emerald Accents)
-BG_MAIN = "#F4F7FB"        # Crisp cool ice-slate canvas
-BG_SIDEBAR = "#0F172A"     # Deep midnight slate sidebar
+# Utilitarian Palette (Black + Deep Green + Red)
+BG_MAIN = "#F4F4F5"        # Clean neutral light gray canvas
+BG_SIDEBAR = "#0B0D0E"     # Matte black sidebar
 BG_CARD = "#FFFFFF"        # Crisp white card surface
-BG_TABLE = "#F1F5F9"       # Subtle slate tint for table headers / nested panels
-BG_HOVER = "#F8FAFC"       # Row / button hover background
-BORDER = "#E2E8F0"         # Clean subtle border
-BORDER_STRONG = "#CBD5E1"
+BG_TABLE = "#F4F4F5"       # Neutral gray tint for table headers / nested panels
+BG_HOVER = "#FAFAFA"       # Row / button hover background
+BORDER = "#D4D4D8"         # Sharp crisp border
+BORDER_STRONG = "#A1A1AA"
 
-SIDEBAR_TEXT = "#CBD5E1"
-SIDEBAR_MUTED = "#64748B"
-SIDEBAR_BORDER = "#1E293B"
-SIDEBAR_HOVER = "#1E293B"
-SIDEBAR_ACTIVE_BG = "rgba(99, 102, 241, 0.16)"
-SIDEBAR_ACTIVE_TEXT = "#818CF8"
+SIDEBAR_TEXT = "#D4D4D8"
+SIDEBAR_MUTED = "#71717A"
+SIDEBAR_BORDER = "#27272A"
+SIDEBAR_HOVER = "#18181B"
+SIDEBAR_ACTIVE_BG = "#064E3B"   # Deep green active item
+SIDEBAR_ACTIVE_TEXT = "#FFFFFF"
 
-TEXT_PRIMARY = "#0F172A"   # Deep slate (readable, not pure black)
-TEXT_SECONDARY = "#334155"
-TEXT_MUTED = "#64748B"
+TEXT_PRIMARY = "#09090B"   # True black
+TEXT_SECONDARY = "#27272A"
+TEXT_MUTED = "#52525B"
 
-# Semantic & Accent Colors
-ACCENT_BLUE = "#4F46E5"    # Vibrant Indigo primary brand
-ACCENT_BLUE_BG = "#EEF2FF"
-ACCENT_PURPLE = "#7C3AED"  # Royal Violet for AI/Forecasting
-ACCENT_PURPLE_BG = "#F5F3FF"
+# Semantic & Accent Colors (Red, Deep Green, Black)
+ACCENT_BLUE = "#064E3B"    # Deep Green primary accent
+ACCENT_BLUE_BG = "#ECFDF5"
+ACCENT_PURPLE = "#18181B"  # Matte Black secondary accent
+ACCENT_PURPLE_BG = "#F4F4F5"
 
-TEAL = "#0891B2"           # Crisp Cyan-Teal for Stock Ops
-TEAL_BG = "#ECFEFF"
-GREEN = "#059669"          # Emerald for Revenue & Healthy Status
-GREEN_BG = "#ECFDF5"
-AMBER = "#D97706"
-AMBER_BG = "#FFFBEB"
-ORANGE = "#EA580C"
-ORANGE_BG = "#FFF7ED"
-RED = "#E11D48"            # Vivid Rose-Red for Critical Alerts
-RED_BG = "#FFF1F2"
-BLUE = "#4F46E5"
+TEAL = "#065F46"           # Deep Forest Green
+TEAL_BG = "#ECFDF5"
+GREEN = "#14532D"          # Deep Green
+GREEN_BG = "#DCFCE7"
+AMBER = "#B91C1C"          # Crimson Red
+AMBER_BG = "#FEF2F2"
+ORANGE = "#B91C1C"         # Crimson Red
+ORANGE_BG = "#FEF2F2"
+RED = "#B91C1C"            # Deep Crimson Red
+RED_BG = "#FEF2F2"
+BLUE = "#064E3B"           # Deep Green
 
-SHADOW_SM = "0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03)"
-SHADOW_MD = "0 6px 18px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04)"
+SHADOW_SM = "none"
+SHADOW_MD = "0 4px 12px rgba(0, 0, 0, 0.12)"
 
-# Button Styles
+# Flat Solid Button Styles (no gradients, crisp corners)
 BTN_PRIMARY_STYLE = {
-    "background": "linear-gradient(135deg, #4F46E5 0%, #6366F1 100%)",
+    "background_color": "#064E3B",
     "color": "#FFFFFF",
     "font_weight": "600",
     "padding": "0.5rem 1rem",
-    "border_radius": "0.5rem",
+    "border_radius": "0.375rem",
     "font_size": "0.8125rem",
     "cursor": "pointer",
-    "box_shadow": "0 2px 6px rgba(79, 70, 229, 0.28)",
-    "transition": "all 0.15s ease",
-    "_hover": {"background": "linear-gradient(135deg, #4338CA 0%, #4F46E5 100%)", "transform": "translateY(-1px)"},
+    "_hover": {"background_color": "#047857"},
 }
 
 BTN_WHITE_STYLE = BTN_PRIMARY_STYLE
 
 BTN_PURPLE_STYLE = {
-    "background": "linear-gradient(135deg, #7C3AED 0%, #8B5CF6 100%)",
+    "background_color": "#18181B",
     "color": "#FFFFFF",
     "font_weight": "600",
     "padding": "0.5rem 1rem",
-    "border_radius": "0.5rem",
+    "border_radius": "0.375rem",
     "font_size": "0.8125rem",
     "cursor": "pointer",
-    "box_shadow": "0 2px 6px rgba(124, 58, 237, 0.25)",
-    "_hover": {"background": "linear-gradient(135deg, #6D28D9 0%, #7C3AED 100%)"},
+    "_hover": {"background_color": "#27272A"},
 }
 
 BTN_GREEN_STYLE = {
-    "background": "linear-gradient(135deg, #0891B2 0%, #0D9488 100%)",
+    "background_color": "#065F46",
     "color": "#FFFFFF",
     "font_weight": "600",
     "padding": "0.5rem 1rem",
-    "border_radius": "0.5rem",
+    "border_radius": "0.375rem",
     "font_size": "0.8125rem",
     "cursor": "pointer",
-    "box_shadow": "0 2px 6px rgba(8, 145, 178, 0.25)",
-    "_hover": {"background": "linear-gradient(135deg, #0E7490 0%, #0F766E 100%)"},
+    "_hover": {"background_color": "#047857"},
 }
 
 BTN_RED_STYLE = {
@@ -87,45 +83,44 @@ BTN_RED_STYLE = {
     "color": "#FFFFFF",
     "font_weight": "600",
     "padding": "0.5rem 1rem",
-    "border_radius": "0.5rem",
+    "border_radius": "0.375rem",
     "font_size": "0.8125rem",
     "cursor": "pointer",
-    "_hover": {"background_color": "#BE123C"},
+    "_hover": {"background_color": "#991B1B"},
 }
 
 BTN_SECONDARY_STYLE = {
     "background_color": "#FFFFFF",
     "border": f"1px solid {BORDER_STRONG}",
-    "color": TEXT_SECONDARY,
+    "color": TEXT_PRIMARY,
     "font_weight": "500",
     "padding": "0.5rem 1rem",
-    "border_radius": "0.5rem",
+    "border_radius": "0.375rem",
     "font_size": "0.8125rem",
     "cursor": "pointer",
-    "_hover": {"background_color": BG_TABLE, "color": TEXT_PRIMARY},
+    "_hover": {"background_color": BG_TABLE},
 }
 
 CARD_STYLE = {
     "background_color": BG_CARD,
     "border": f"1px solid {BORDER}",
-    "border_radius": "0.75rem",
+    "border_radius": "0.375rem",
     "padding": "1.25rem",
-    "box_shadow": SHADOW_SM,
 }
 
 INPUT_STYLE = {
     "background_color": "#FFFFFF",
     "border": f"1px solid {BORDER_STRONG}",
     "color": TEXT_PRIMARY,
-    "border_radius": "0.5rem",
+    "border_radius": "0.375rem",
     "font_size": "0.8125rem",
-    "_focus": {"border_color": ACCENT_BLUE, "outline": "none"},
+    "_focus": {"border_color": "#064E3B", "outline": "none"},
 }
 
 MODAL_STYLE = {
     "background_color": "#FFFFFF",
-    "border": f"1px solid {BORDER}",
-    "border_radius": "0.875rem",
+    "border": f"1px solid {BORDER_STRONG}",
+    "border_radius": "0.375rem",
     "padding": "1.5rem",
     "box_shadow": SHADOW_MD,
 }
@@ -150,7 +145,7 @@ def page_banner(title: str, subtitle: str, action: rx.Component = None) -> rx.Co
         align=rx.breakpoints(initial="start", md="center"),
         gap="3",
         style=CARD_STYLE,
-        border_left=f"4px solid {ACCENT_BLUE}",
+        border_left=f"4px solid {RED}",
         width="100%",
     )
 

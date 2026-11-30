@@ -34,7 +34,7 @@ def index() -> rx.Component:
                         AppState.is_loading,
                         rx.center(
                             rx.vstack(
-                                rx.spinner(size="3", color="indigo"),
+                                rx.spinner(size="3", color="green"),
                                 rx.text("Loading inventory data...", font_size="0.8125rem", color="#64748B"),
                                 spacing="2",
                                 align="center",
@@ -89,8 +89,8 @@ app = rx.App(
     theme=rx.theme(
         appearance="light",
         has_background=True,
-        accent_color="indigo",
-        radius="large",
+        accent_color="green",
+        radius="small",
     ),
     style={
         "background_color": BG_MAIN,
