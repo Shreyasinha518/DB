@@ -179,7 +179,7 @@ class InventoryBackendService:
                 transaction_type="SALE_DEDUCTION",
                 quantity=-quantity,
                 reason=f"Sale order {sale.sale_id}",
-                notes=f"Customer checkout. Total: ${total_amt:.2f}",
+                notes=f"Customer checkout. Total: ₹{total_amt:.2f}",
                 user="Sales Clerk",
                 transaction_date=now_iso,
             )

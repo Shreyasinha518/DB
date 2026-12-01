@@ -100,8 +100,8 @@ def dashboard_view() -> rx.Component:
         rx.grid(
             kpi_card("Total Products", AppState.total_products_count, "Active catalog SKUs", "package", ACCENT_BLUE, ACCENT_BLUE_BG),
             kpi_card("Total Stock Units", AppState.total_stock_units, "Available on hand", "boxes", TEAL, TEAL_BG),
-            kpi_card("Inventory Valuation", AppState.inventory_valuation, "Current stock value", "dollar-sign", GREEN, GREEN_BG, prefix="$"),
-            kpi_card("Sales Revenue", AppState.total_sales_revenue, "Cumulative logged sales", "trending-up", ACCENT_PURPLE, ACCENT_PURPLE_BG, prefix="$"),
+            kpi_card("Inventory Valuation", AppState.inventory_valuation_display, "Current stock value", "badge-indian-rupee", GREEN, GREEN_BG),
+            kpi_card("Sales Revenue", AppState.total_sales_revenue_display, "Cumulative logged sales", "trending-up", ACCENT_PURPLE, ACCENT_PURPLE_BG),
             kpi_card("Low Stock Items", AppState.low_stock_count, "Approaching threshold", "triangle_alert", ORANGE, ORANGE_BG),
             kpi_card("Critical Stock Items", AppState.critical_stock_count, "At or below reorder level", "octagon-alert", RED, RED_BG),
             kpi_card("Pending Purchase Orders", AppState.pending_pos_count, "Open vendor orders", "shopping-bag", ACCENT_BLUE, ACCENT_BLUE_BG),

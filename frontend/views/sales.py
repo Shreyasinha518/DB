@@ -157,8 +157,8 @@ def sales_view() -> rx.Component:
                                     )
                                 ),
                                 rx.table.cell(rx.text(s["quantity_sold"], font_family="monospace", font_weight="700", color=TEXT_PRIMARY, font_size="0.8125rem"), justify="end"),
-                                rx.table.cell(rx.text("$", s["unit_price"], font_family="monospace", color=TEXT_MUTED, font_size="0.75rem"), justify="end"),
-                                rx.table.cell(rx.text("$", s["total_amount"], font_family="monospace", font_weight="700", color=GREEN, font_size="0.8125rem"), justify="end"),
+                                rx.table.cell(rx.text(s["unit_price_display"], font_family="monospace", color=TEXT_MUTED, font_size="0.75rem"), justify="end"),
+                                rx.table.cell(rx.text(s["total_amount_display"], font_family="monospace", font_weight="700", color=GREEN, font_size="0.8125rem"), justify="end"),
                                 rx.table.cell(rx.text(s["sale_date"], color=TEXT_MUTED, font_size="0.75rem")),
                             ),
                         )

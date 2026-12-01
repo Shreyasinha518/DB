@@ -96,7 +96,7 @@ def add_product_modal() -> rx.Component:
                 ),
                 rx.grid(
                     rx.vstack(
-                        rx.text("Unit Price ($)", font_size="0.75rem", color=TEXT_SECONDARY, font_weight="500"),
+                        rx.text("Unit Price (₹)", font_size="0.75rem", color=TEXT_SECONDARY, font_weight="500"),
                         rx.input(
                             type="number",
                             value=AppState.form_unit_price,
@@ -219,7 +219,7 @@ def edit_product_modal() -> rx.Component:
                 ),
                 rx.grid(
                     rx.vstack(
-                        rx.text("Unit Price ($)", font_size="0.75rem", color=TEXT_SECONDARY, font_weight="500"),
+                        rx.text("Unit Price (₹)", font_size="0.75rem", color=TEXT_SECONDARY, font_weight="500"),
                         rx.input(
                             type="number",
                             value=AppState.edit_unit_price,
@@ -367,7 +367,7 @@ def products_view() -> rx.Component:
                                         size="1",
                                     )
                                 ),
-                                rx.table.cell(rx.text("$", p["unit_price"], font_family="monospace", color=TEXT_PRIMARY, font_size="0.8125rem"), justify="end"),
+                                rx.table.cell(rx.text(p["unit_price_display"], font_family="monospace", color=TEXT_PRIMARY, font_size="0.8125rem"), justify="end"),
                                 rx.table.cell(rx.text(p["current_stock"], font_family="monospace", font_weight="700", color=TEXT_PRIMARY, font_size="0.8125rem"), justify="end"),
                                 rx.table.cell(rx.text(p["reorder_level"], font_family="monospace", color=TEXT_MUTED, font_size="0.75rem"), justify="end"),
                                 rx.table.cell(rx.text(p["supplier_name"], color=TEXT_SECONDARY, font_size="0.75rem", max_width="10rem", is_truncated=True)),

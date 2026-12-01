@@ -180,7 +180,7 @@ def purchase_orders_view() -> rx.Component:
                                 rx.table.cell(rx.text(po["items_summary"], color=TEXT_SECONDARY, font_size="0.75rem", max_width="13rem", is_truncated=True)),
                                 rx.table.cell(rx.text(po["order_date"], color=TEXT_MUTED, font_size="0.75rem")),
                                 rx.table.cell(rx.text(po["expected_delivery"], color=TEXT_MUTED, font_size="0.75rem")),
-                                rx.table.cell(rx.text("$", po["total_amount"], font_family="monospace", font_weight="700", color=TEXT_PRIMARY, font_size="0.8125rem"), justify="end"),
+                                rx.table.cell(rx.text(po["total_amount_display"], font_family="monospace", font_weight="700", color=TEXT_PRIMARY, font_size="0.8125rem"), justify="end"),
                                 rx.table.cell(
                                     rx.badge(
                                         po["status"],

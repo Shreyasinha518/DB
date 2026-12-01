@@ -36,6 +36,29 @@ from backend.reorder import compute_reorder_recommendations
 from backend.services import InventoryBackendService
 
 
+def format_inr(amount: Any) -> str:
+    """Format a numeric monetary value using Indian grouping and two decimals."""
+    value = f"{float(amount):.2f}"
+    whole, decimal = value.split(".")
+    if len(whole) <= 3:
+        grouped = whole
+    else:
+        last_three = whole[-3:]
+        remaining = whole[:-3]
+        grouped = remaining[-2:] + "," + last_three if len(remaining) <= 2 else _format_indian_prefix(remaining) + "," + last_three
+    return f"₹{grouped}.{decimal}"
+
+
+def _format_indian_prefix(value: str) -> str:
+    groups = []
+    while len(value) > 2:
+        groups.insert(0, value[-2:])
+        value = value[:-2]
+    if value:
+        groups.insert(0, value)
+    return ",".join(groups)
+
+
 def _csv_string(headers: List[str], rows: List[List[Any]]) -> str:
     buf = io.StringIO()
     writer = csv.writer(buf)
@@ -114,6 +137,14 @@ class AppState(rx.State):
     pending_pos_count: int = 0
     total_forecast_units: int = 0
 
+    @rx.var
+    def inventory_valuation_display(self) -> str:
+        return format_inr(self.inventory_valuation)
+
+    @rx.var
+    def total_sales_revenue_display(self) -> str:
+        return format_inr(self.total_sales_revenue)
+
     # Modal dialog states
     is_add_product_open: bool = False
     is_edit_product_open: bool = False
@@ -129,7 +160,7 @@ class AppState(rx.State):
     form_product_name: str = ""
     form_category: str = "Electronics"
     form_description: str = ""
-    form_unit_price: float = 19.99
+    form_unit_price: float = 1659.17
     form_initial_stock: int = 25
     form_reorder_level: int = 15
     form_supplier_id: str = "SUP-101"
@@ -539,6 +570,7 @@ class AppState(rx.State):
                     "category": p.category,
                     "description": p.description or "",
                     "unit_price": p.unit_price,
+                    "unit_price_display": format_inr(p.unit_price),
                     "reorder_level": p.reorder_level,
                     "supplier_id": p.supplier_id,
                     "supplier_name": supp_dict.get(p.supplier_id, p.supplier_id),
@@ -634,6 +666,8 @@ class AppState(rx.State):
                     "quantity_sold": s.quantity_sold,
                     "unit_price": s.unit_price,
                     "total_amount": s.total_amount,
+                    "unit_price_display": format_inr(s.unit_price),
+                    "total_amount_display": format_inr(s.total_amount),
                     "sale_date": s.sale_date[:10],
                     "sale_timestamp": s.sale_date[:19].replace("T", " "),
                     "data_source": getattr(s, "data_source", "SAMPLE"),
@@ -694,6 +728,7 @@ class AppState(rx.State):
                     "expected_delivery": po.expected_delivery,
                     "status": po.status,
                     "total_amount": round(po.total_amount, 2),
+                    "total_amount_display": format_inr(po.total_amount),
                     "notes": po.notes or "",
                     "items_summary": ", ".join(
                         f"{it.product_id} (x{it.quantity})"
@@ -712,6 +747,8 @@ class AppState(rx.State):
                     "quantity": poi.quantity,
                     "unit_price": poi.unit_price,
                     "subtotal": poi.subtotal,
+                    "unit_price_display": format_inr(poi.unit_price),
+                    "subtotal_display": format_inr(poi.subtotal),
                 }
                 for poi in pois
             ]
@@ -895,7 +932,7 @@ class AppState(rx.State):
     def selected_sale_product_info(self) -> str:
         for p in self.products:
             if p["product_id"] == self.sale_form_product_id:
-                return f"{p['product_name']} — ${p['unit_price']} | Available: {p['current_stock']} units"
+                return f"{p['product_name']} — {format_inr(p['unit_price'])} | Available: {p['current_stock']} units"
         return ""
 
     @rx.var
@@ -909,7 +946,7 @@ class AppState(rx.State):
     def selected_po_product_info(self) -> str:
         for p in self.products:
             if p["product_id"] == self.po_item_product_id:
-                return f"{p['product_name']} — Unit Price: ${p['unit_price']}"
+                return f"{p['product_name']} — Unit Price: {format_inr(p['unit_price'])}"
         return ""
 
     @rx.var
@@ -1090,7 +1127,7 @@ class AppState(rx.State):
                     "col1": p["product_id"],
                     "col2": p["product_name"],
                     "col3": f"{p['category']} | {p['data_source']}",
-                    "col4": f"Stock: {p['current_stock']} @ ${p['unit_price']}",
+                    "col4": f"Stock: {p['current_stock']} @ {format_inr(p['unit_price'])}",
                 }
                 for p in self.products[:15]
             ]
@@ -1119,7 +1156,7 @@ class AppState(rx.State):
                 {
                     "col1": s["sale_id"],
                     "col2": s["product_id"],
-                    "col3": f"Qty: {s['quantity_sold']} (${s['total_amount']})",
+                    "col3": f"Qty: {s['quantity_sold']} ({format_inr(s['total_amount'])})",
                     "col4": f"{s['sale_date']} [{s['data_source']}]",
                 }
                 for s in self.sales[:15]
@@ -1149,7 +1186,7 @@ class AppState(rx.State):
                 {
                     "col1": po["po_id"],
                     "col2": po["supplier_id"],
-                    "col3": f"{po['status']} (${po['total_amount']})",
+                    "col3": f"{po['status']} ({format_inr(po['total_amount'])})",
                     "col4": f"Due: {po['expected_delivery']}",
                 }
                 for po in self.purchase_orders[:15]
@@ -1159,7 +1196,7 @@ class AppState(rx.State):
                 "col1": poi["item_id"],
                 "col2": poi["po_id"],
                 "col3": poi["product_id"],
-                "col4": f"Qty: {poi['quantity']} (${poi['subtotal']})",
+                "col4": f"Qty: {poi['quantity']} ({format_inr(poi['subtotal'])})",
             }
             for poi in self.purchase_order_items[:15]
         ]
@@ -1348,7 +1385,7 @@ class AppState(rx.State):
                 p["product_id"],
                 p["product_name"],
                 p["category"],
-                p["unit_price"],
+                format_inr(p["unit_price"]),
                 p["current_stock"],
                 p["reorder_level"],
                 p["status"],
@@ -1405,7 +1442,7 @@ class AppState(rx.State):
         self.refresh_all_data()
         self.notify(
             "Sale Logged",
-            f"Invoice #{res['sale_id']} issued for ${res['total_amount']:.2f}.",
+            f"Invoice #{res['sale_id']} issued for {format_inr(res['total_amount'])}.",
             "success",
         )
 
@@ -1417,8 +1454,8 @@ class AppState(rx.State):
                 s["product_id"],
                 s["product_name"],
                 s["quantity_sold"],
-                s["unit_price"],
-                s["total_amount"],
+                format_inr(s["unit_price"]),
+                format_inr(s["total_amount"]),
                 s["sale_date"],
                 s["data_source"],
             ]
@@ -1705,7 +1742,7 @@ class AppState(rx.State):
         if rtype == "SALES":
             headers = ["sale_id", "product_id", "product_name", "quantity_sold", "unit_price", "total_amount", "sale_date", "data_source"]
             rows = [
-                [r["sale_id"], r["product_id"], r["product_name"], r["quantity_sold"], r["unit_price"], r["total_amount"], r["sale_date"], r["data_source"]]
+                [r["sale_id"], r["product_id"], r["product_name"], r["quantity_sold"], format_inr(r["unit_price"]), format_inr(r["total_amount"]), r["sale_date"], r["data_source"]]
                 for r in self.report_sales_rows
             ]
             return rx.download(data=_csv_string(headers, rows), filename="sales_report.csv")
@@ -1719,7 +1756,7 @@ class AppState(rx.State):
 
         headers = ["po_id", "supplier_name", "order_date", "expected_delivery", "total_amount", "status", "items"]
         rows = [
-            [r["po_id"], r["supplier_name"], r["order_date"], r["expected_delivery"], r["total_amount"], r["status"], r["items_summary"]]
+            [r["po_id"], r["supplier_name"], r["order_date"], r["expected_delivery"], format_inr(r["total_amount"]), r["status"], r["items_summary"]]
             for r in self.report_purchase_rows
         ]
         return rx.download(data=_csv_string(headers, rows), filename="purchase_orders_report.csv")

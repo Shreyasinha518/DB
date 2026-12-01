@@ -144,8 +144,8 @@ def reports_view() -> rx.Component:
                                         rx.table.cell(rx.text(s["product_name"], font_weight="500", color=TEXT_PRIMARY, font_size="0.8125rem")),
                                         rx.table.cell(rx.badge(s["data_source"], color_scheme=rx.cond(s["data_source"] == "M5_REAL", "purple", "gray"), variant="soft", size="1")),
                                         rx.table.cell(rx.text(s["quantity_sold"], font_family="monospace", font_weight="700", color=TEXT_PRIMARY, font_size="0.8125rem"), justify="end"),
-                                        rx.table.cell(rx.text("$", s["unit_price"], font_family="monospace", color=TEXT_MUTED, font_size="0.75rem"), justify="end"),
-                                        rx.table.cell(rx.text("$", s["total_amount"], font_family="monospace", font_weight="700", color=GREEN, font_size="0.8125rem"), justify="end"),
+                                        rx.table.cell(rx.text(s["unit_price_display"], font_family="monospace", color=TEXT_MUTED, font_size="0.75rem"), justify="end"),
+                                        rx.table.cell(rx.text(s["total_amount_display"], font_family="monospace", font_weight="700", color=GREEN, font_size="0.8125rem"), justify="end"),
                                         rx.table.cell(rx.text(s["sale_date"], color=TEXT_MUTED, font_size="0.75rem")),
                                     ),
                                 )
@@ -215,7 +215,7 @@ def reports_view() -> rx.Component:
                                             rx.table.cell(rx.text(po["items_summary"], color=TEXT_SECONDARY, font_size="0.75rem")),
                                             rx.table.cell(rx.text(po["order_date"], color=TEXT_MUTED, font_size="0.75rem")),
                                             rx.table.cell(rx.text(po["expected_delivery"], color=TEXT_MUTED, font_size="0.75rem")),
-                                            rx.table.cell(rx.text("$", po["total_amount"], font_family="monospace", font_weight="700", color=TEXT_PRIMARY, font_size="0.8125rem"), justify="end"),
+                                            rx.table.cell(rx.text(po["total_amount_display"], font_family="monospace", font_weight="700", color=TEXT_PRIMARY, font_size="0.8125rem"), justify="end"),
                                             rx.table.cell(rx.badge(po["status"], color_scheme="blue", variant="soft", size="1")),
                                         ),
                                     )

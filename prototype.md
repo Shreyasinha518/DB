@@ -148,7 +148,7 @@ erDiagram
 ## 4. Complete Functional Modules (11 Modules Implemented)
 
 ### 4.1 Module 1: Dashboard
-- **Executive KPI Cards**: Total Products, Total Stock Units, Inventory Value ($), Total Sales ($), Low Stock Items, Out of Stock Items, Pending Purchase Orders, Forecasted Demand Units.
+- **Executive KPI Cards**: Total Products, Total Stock Units, Inventory Value (₹), Total Sales (₹), Low Stock Items, Out of Stock Items, Pending Purchase Orders, Forecasted Demand Units.
 - **Stock Distribution Chart**: Healthy vs Low vs Out of Stock breakdown.
 - **Sales Trend**: Interactive multi-interval view (7 days, 30 days, 12 months).
 - **Demand Forecast Chart**: Dual-series visualization comparing actual historical daily sales against predicted demand curves.

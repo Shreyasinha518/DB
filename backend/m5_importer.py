@@ -388,7 +388,7 @@ def import_m5_subset(
                 continue
 
             supplier_id = M5_SAMPLE_SUPPLIERS.get(cat_id, M5_SAMPLE_SUPPLIERS["FOODS"])["supplier_id"]
-            unit_price = round(float(latest_price_map.get(item_id, 0.0)), 2)
+            unit_price = round(float(latest_price_map.get(item_id, 0.0)) * 83.0, 2)
 
             mean_daily = float(prod_stats.get(pid, {}).get("mean", 1.0))
             reorder_lvl = max(5, int(math.ceil(mean_daily * 7)))
@@ -451,7 +451,7 @@ def import_m5_subset(
             if sale_id in existing_sale_ids:
                 continue
             qty = int(row.quantity_sold)
-            u_price = round(float(row.unit_price), 2)
+            u_price = round(float(row.unit_price) * 83.0, 2)
             total_amt = round(qty * u_price, 2)
             batch.append(
                 Sale(

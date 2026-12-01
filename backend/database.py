@@ -157,6 +157,7 @@ def seed_database(session: Session):
     for p_data in SEED_PRODUCTS:
         p_copy = dict(p_data)
         stock = p_copy.pop("stock", 0)
+        p_copy["unit_price"] = round(p_copy["unit_price"] * 83.0, 2)
         prod = Product(**p_copy, created_at=now_iso, updated_at=now_iso)
         session.add(prod)
         stock_map[prod.product_id] = stock
@@ -188,17 +189,20 @@ def seed_database(session: Session):
 
     # 4. Sales
     for s_data in SEED_SALES:
-        session.add(Sale(**s_data))
+        s_copy = dict(s_data)
+        s_copy["unit_price"] = round(s_copy["unit_price"] * 83.0, 2)
+        s_copy["total_amount"] = round(s_copy["total_amount"] * 83.0, 2)
+        session.add(Sale(**s_copy))
         # Log corresponding transaction
         session.add(
             InventoryTransaction(
-                transaction_id=f"TXN-{s_data['sale_id']}",
-                product_id=s_data["product_id"],
+                transaction_id=f"TXN-{s_copy['sale_id']}",
+                product_id=s_copy["product_id"],
                 transaction_type="SALE_DEDUCTION",
-                quantity=-s_data["quantity_sold"],
-                transaction_date=s_data["sale_date"],
-                reason=f"Customer Sale #{s_data['sale_id']}",
-                notes=f"Sold {s_data['quantity_sold']} units @ ${s_data['unit_price']:.2f}",
+                quantity=-s_copy["quantity_sold"],
+                transaction_date=s_copy["sale_date"],
+                reason=f"Customer Sale #{s_copy['sale_id']}",
+                notes=f"Sold {s_copy['quantity_sold']} units @ ₹{s_copy['unit_price']:.2f}",
                 user="Cashier",
             )
         )
@@ -209,17 +213,21 @@ def seed_database(session: Session):
     for po_data in SEED_PURCHASE_ORDERS:
         po_copy = dict(po_data)
         items = po_copy.pop("items", [])
+        po_copy["total_amount"] = round(po_copy["total_amount"] * 83.0, 2)
         po = PurchaseOrder(**po_copy)
         session.add(po)
 
         for idx, item in enumerate(items):
+            item_copy = dict(item)
+            item_copy["unit_price"] = round(item_copy["unit_price"] * 83.0, 2)
+            item_copy["subtotal"] = round(item_copy["subtotal"] * 83.0, 2)
             poi = PurchaseOrderItem(
                 item_id=f"POI-{po.po_id[-3:]}-{idx+1}",
                 po_id=po.po_id,
-                product_id=item["product_id"],
-                quantity=item["quantity"],
-                unit_price=item["unit_price"],
-                subtotal=item["subtotal"],
+                product_id=item_copy["product_id"],
+                quantity=item_copy["quantity"],
+                unit_price=item_copy["unit_price"],
+                subtotal=item_copy["subtotal"],
             )
             po_items_to_add.append(poi)
     session.flush()
